@@ -1,4 +1,4 @@
-import { lazy, Suspense, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { PHASES } from './heroPhases';
 import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowDown } from 'lucide-react';
@@ -12,6 +12,17 @@ export function Hero() {
   const { hero } = siteData;
   const reducedMotion = useReducedMotion();
   const [phase, setPhase] = useState(0);
+  // La 3D (≈ 1,2 Mo de scène, textures et HDRI) n'est chargée que sur ordinateur :
+  // sur téléphone et tablette, le hero reste léger et s'affiche tout de suite.
+  const [use3D, setUse3D] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia('(min-width: 1024px) and (pointer: fine)');
+    const sync = () => setUse3D(mq.matches);
+    sync();
+    mq.addEventListener('change', sync);
+    return () => mq.removeEventListener('change', sync);
+  }, []);
 
   return (
     <section
@@ -27,9 +38,17 @@ export function Hero() {
         role="img"
         aria-label={hero.imageAlt}
       >
-        <Suspense fallback={null}>
-          <HeroScene reducedMotion={Boolean(reducedMotion)} onPhase={setPhase} />
-        </Suspense>
+        {use3D ? (
+          <Suspense fallback={null}>
+            <HeroScene reducedMotion={Boolean(reducedMotion)} onPhase={setPhase} />
+          </Suspense>
+        ) : (
+          // Version légère : même ambiance, sans téléchargement
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 bg-[radial-gradient(ellipse_at_70%_40%,#8a8173_0%,#3d3a35_55%,#111_100%)]"
+          />
+        )}
         {/* Voiles : lisibilité du texte à gauche, fondu vers la suite en bas */}
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-obsidian/70 via-obsidian/20 to-transparent lg:via-obsidian/5" />
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-obsidian/30 via-transparent to-obsidian/45" />

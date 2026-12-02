@@ -163,7 +163,7 @@ export function ContactSection({ preferredNature }: ContactSectionProps) {
           <div
             aria-hidden="true"
             className="absolute inset-0 bg-cover bg-center opacity-[0.16] grayscale"
-            style={{ backgroundImage: 'url(/textures/stone_wall/stone_wall_diff_1k.jpg)' }}
+            style={{ backgroundImage: 'url(/textures/stone_wall/stone_wall_diff_1k.webp)' }}
           />
           <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-b from-obsidian/30 via-obsidian/75 to-obsidian" />
 

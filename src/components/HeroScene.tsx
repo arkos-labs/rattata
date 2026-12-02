@@ -339,7 +339,7 @@ const SCANS = {
 type ScanKey = keyof typeof SCANS;
 const SCAN_KEYS = Object.keys(SCANS) as ScanKey[];
 const scanUrl = (k: ScanKey, map: 'diff' | 'nor_gl' | 'rough') =>
-  `/textures/${SCANS[k].slug}/${SCANS[k].slug}_${map}_1k.jpg`;
+  `/textures/${SCANS[k].slug}/${SCANS[k].slug}_${map}_1k.webp`;
 /** Ordre : pour chaque matière, couleur puis relief puis rugosité. */
 const SCAN_URLS = SCAN_KEYS.flatMap((k) => [scanUrl(k, 'diff'), scanUrl(k, 'nor_gl'), scanUrl(k, 'rough')]);
 

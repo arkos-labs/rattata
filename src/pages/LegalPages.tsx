@@ -243,7 +243,7 @@ export function NotFoundPage() {
         <div
           aria-hidden="true"
           className="absolute inset-0 bg-cover bg-center opacity-[0.14] grayscale"
-          style={{ backgroundImage: 'url(/textures/stone_wall/stone_wall_diff_1k.jpg)' }}
+          style={{ backgroundImage: 'url(/textures/stone_wall/stone_wall_diff_1k.webp)' }}
         />
         <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-b from-obsidian/40 via-obsidian/70 to-obsidian" />
 
