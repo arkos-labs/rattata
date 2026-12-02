@@ -1,0 +1,72 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    background-color: #F9F8F5;
+    color: #141413;
+    font-family: 'Jost', system-ui, -apple-system, sans-serif;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-weight: 300;
+  }
+
+  :focus-visible {
+    outline: 1px solid #B8975A;
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  .label-editorial {
+    @apply font-sans text-[11px] uppercase tracking-[0.2em] font-normal;
+  }
+
+  .hairline-t {
+    border-top: 1px solid rgba(20, 20, 19, 0.12);
+  }
+
+  .hairline-b {
+    border-bottom: 1px solid rgba(20, 20, 19, 0.12);
+  }
+
+  .hairline-light-t {
+    border-top: 1px solid rgba(249, 248, 245, 0.14);
+  }
+
+  .hairline-light-b {
+    border-bottom: 1px solid rgba(249, 248, 245, 0.14);
+  }
+}
+
+
+/* Bandeau défilant */
+.marquee {
+  animation: marquee 42s linear infinite;
+}
+.marquee:hover {
+  animation-play-state: paused;
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee {
+    animation: none;
+  }
+}
